@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Meki Katolikii High School</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #263238;
+        }
+
+        .portal {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #082b59;
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .school-name {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #ffffff30;
+        }
+
+        .school-name h2 {
+            font-size: 19px;
+            color: #ffd166;
+        }
+
+        .school-name p {
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .menu {
+            margin-top: 25px;
+        }
+
+        .menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px;
+            margin: 6px 0;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #145da0;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: white;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .topbar h2 {
+            color: #082b59;
+        }
+
+        .student-info {
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #082b59, #1674bd);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #e5efff;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .card h3 {
+            color: #667085;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            color: #082b59;
+            font-size: 27px;
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .section h2 {
+            color: #082b59;
+            margin-bottom: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f1f5fa;
+            color: #082b59;
+        }
+
+        .announcement {
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .announcement:last-child {
+            border-bottom: none;
+        }
+
+        .announcement h3 {
+            color: #145da0;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .announcement p {
+            font-size: 14px;
+            color: #667085;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .quick-links a {
+            display: block;
+            text-align: center;
+            background: #edf4fc;
+            color: #082b59;
+            text-decoration: none;
+            padding: 18px 10px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .quick-links a:hover {
+            background: #d9eaff;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #667085;
+            font-size: 13px;
+        }
+
+        .mobile-menu {
+            display: none;
+            border: none;
+            background: #082b59;
+            color: white;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .portal {
+                display: block;
+            }
+
+            .sidebar {
+                display: none;
+                width: 100%;
+            }
+
+            .sidebar.show {
+                display: block;
+            }
+
+            .mobile-menu {
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column;
+            }
+
+            .student-info {
+                text-align: left;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .welcome {
+                padding: 22px;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="portal">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="school-name">
+            <h2>MEKI KATOLIKII</h2>
+            <p>HIGH SCHOOL</p>
+            <p>Student Portal</p>
+        </div>
+
+        <nav class="menu">
+            <a href="#dashboard" class="active">🏠 Dashboard</a>
+            <a href="#profile">👤 My Profile</a>
+            <a href="#results">📊 Academic Results</a>
+            <a href="#attendance">📅 Attendance</a>
+            <a href="#schedule">🕒 Class Schedule</a>
+            <a href="#assignments">📝 Assignments</a>
+            <a href="#announcements">📢 Announcements</a>
+            <a href="#library">📚 Digital Library</a>
+            <a href="#ai-assistant">🤖 AI Learning Assistant</a>
+            <a href="../index.html">🌐 School Website</a>
+            <a href="#" id="logoutLink">🚪 Logout</a>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <button class="mobile-menu" id="menuButton">☰ Menu</button>
+                <h2>Student Dashboard</h2>
+            </div>
+
+            <div class="student-info">
+                <strong>Welcome, Student</strong>
+                <p>Meki Katolikii High School</p>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <section class="welcome" id="dashboard">
+                <h1>Welcome to Your Student Portal!</h1>
+                <p>
+                    Access your academic information, assignments,
+                    attendance, announcements and learning resources.
+                </p>
+            </section>
+
+            <!-- SUMMARY CARDS -->
+            <div class="cards">
+
+                <div class="card">
+                    <h3>My Grade</h3>
+                    <h2>--</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Average Result</h3>
+                    <h2>--</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Attendance</h3>
+                    <h2>--</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Assignments</h3>
+                    <h2>--</h2>
+                </div>
+
+            </div>
+
+            <!-- PROFILE -->
+            <section class="section" id="profile">
+                <h2>👤 My Profile</h2>
+
+                <p><strong>Student Name:</strong> Not connected</p>
+                <p><strong>Student ID:</strong> Not connected</p>
+                <p><strong>Grade:</strong> Not connected</p>
+                <p><strong>Section:</strong> Not connected</p>
+                <p><strong>Academic Year:</strong> Not connected</p>
+            </section>
+
+            <!-- RESULTS -->
+            <section class="section" id="results">
+                <h2>📊 Academic Results</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Assessment</th>
+                                <th>Exam</th>
+                                <th>Total</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td colspan="5">
+                                    Academic results will appear here
+                                    after secure database connection.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ATTENDANCE -->
+            <section class="section" id="attendance">
+                <h2>📅 Attendance Record</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td colspan="3">
+                                    Attendance information will appear here.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SCHEDULE -->
+            <section class="section" id="schedule">
+                <h2>🕒 Class Schedule</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>First Period</th>
+                                <th>Second Period</th>
+                                <th>Third Period</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td colspan="4">
+                                    Your class timetable will appear here.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ASSIGNMENTS -->
+            <section class="section" id="assignments">
+                <h2>📝 Assignments</h2>
+
+                <p>
+                    Your teachers' assignments and submission deadlines
+                    will be displayed here.
+                </p>
+            </section>
+
+            <!-- ANNOUNCEMENTS -->
+            <section class="section" id="announcements">
+                <h2>📢 School Announcements</h2>
+
+                <div class="announcement">
+                    <h3>Welcome to Student Portal</h3>
+                    <p>
+                        Students can use this portal to access school
+                        information and learning resources.
+                    </p>
+                </div>
+
+                <div class="announcement">
+                    <h3>Important Updates</h3>
+                    <p>
+                        Official school announcements will appear here.
+                    </p>
+                </div>
+            </section>
+
+            <!-- LIBRARY -->
+            <section class="section" id="library">
+                <h2>📚 Digital Library</h2>
+
+                <p>
+                    Access digital books, notes, learning materials
+                    and other educational resources.
+                </p>
+            </section>
+
+            <!-- AI ASSISTANT -->
+            <section class="section" id="ai-assistant">
+                <h2>🤖 AI Learning Assistant</h2>
+
+                <p>
+                    Your AI learning assistant will help you understand
+                    lessons, practice questions and study difficult topics.
+                </p>
+
+                <p>
+                    <strong>Status:</strong> Coming soon.
+                </p>
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            <p>
+                © <span id="year"></span>
+                Meki Katolikii High School.
+                All Rights Reserved.
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+    // Mobile menu
+    const menuButton = document.getElementById("menuButton");
+    const sidebar = document.getElementById("sidebar");
+
+    menuButton.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+    });
+
+    // Close mobile menu after selecting a section
+    document.querySelectorAll(".menu a[href^='#']").forEach(function(link) {
+        link.addEventListener("click", function() {
+            if (window.innerWidth <= 768) {
+                sidebar.classList.remove("show");
+            }
+        });
+    });
+
+    // Current year
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    // Logout placeholder
+    document.getElementById("logoutLink").addEventListener("click", function(event) {
+        event.preventDefault();
+        alert("Authentication is not connected yet.");
+    });
+</script>
+
+</body>
+</html>
