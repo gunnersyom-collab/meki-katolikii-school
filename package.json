@@ -1,0 +1,15 @@
+{
+  "name": "meki-school-api",
+  "version": "1.0.0",
+  "description": "Backend API for Meki Catholic High School Student Portal",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "firebase-admin": "^13.5.0",
+    "cors": "^2.8.5"
+  }
+}
