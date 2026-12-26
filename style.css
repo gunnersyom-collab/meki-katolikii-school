@@ -1,0 +1,349 @@
+
+/* =================================
+   MEKI KATOLIKII HIGH SCHOOL
+   Main Website Stylesheet
+================================= */
+
+:root {
+    --primary: #123b70;
+    --secondary: #1769aa;
+    --accent: #e5ad36;
+    --light: #f4f7fb;
+    --white: #ffffff;
+    --dark: #142238;
+    --text: #526174;
+    --shadow: 0 8px 30px rgba(0,0,0,0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    color: var(--white);
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.logo h2 {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.logo span {
+    color: var(--text);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar a {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: var(--secondary);
+}
+
+.login-btn {
+    background: var(--primary);
+    color: var(--white);
+    padding: 11px 25px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9,31,62,0.94),
+            rgba(9,31,62,0.55)
+        ),
+        url("assets/images/school.jpg");
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.welcome {
+    color: var(--accent);
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 600px;
+    color: #e5eaf2;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.primary-btn {
+    background: var(--accent);
+    color: var(--dark);
+}
+
+.secondary-btn {
+    border: 2px solid white;
+    color: white;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-heading span {
+    color: var(--secondary);
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.section-heading h2 {
+    color: var(--primary);
+    font-size: 34px;
+    margin-top: 8px;
+}
+
+.section-text {
+    max-width: 850px;
+    margin: auto;
+    color: var(--text);
+    font-size: 17px;
+}
+
+/* PROGRAMS AND PORTALS */
+
+.programs {
+    background: var(--light);
+}
+
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.program-card {
+    background: var(--white);
+    padding: 32px 22px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border-bottom: 4px solid var(--accent);
+    transition: transform 0.3s;
+}
+
+.program-card:hover {
+    transform: translateY(-8px);
+}
+
+.program-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.program-card p {
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.program-card a {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--light);
+}
+
+.contact p {
+    color: var(--text);
+    margin: 8px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #0b203d;
+    color: var(--white);
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.footer h3 {
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.footer p {
+    font-size: 14px;
+    margin: 5px;
+    color: #d5dfec;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .program-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 60px 6%;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .header {
+        padding: 15px;
+    }
+
+    .logo h2 {
+        font-size: 14px;
+    }
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+    }
+
+    .login-btn {
+        padding: 8px 18px;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 45px 6%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .section {
+        padding: 60px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .program-grid {
+        grid-template-columns: 1fr;
+    }
+}
