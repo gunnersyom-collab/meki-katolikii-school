@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Portal | Meki Katolikii High School</title>
+    <title>Student Portal | Meki Catholic High School</title>
     <link rel="stylesheet" href="../style.css">
 
     <style>
@@ -27,6 +27,7 @@
 
         .sidebar {
             width: 250px;
+            flex-shrink: 0;
             background: #082b59;
             color: white;
             padding: 25px 15px;
@@ -148,6 +149,11 @@
             margin-bottom: 18px;
         }
 
+        #profile p {
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -221,6 +227,13 @@
             padding: 9px 12px;
             border-radius: 6px;
             font-size: 18px;
+            cursor: pointer;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #145da0;
         }
 
         @media (max-width: 768px) {
@@ -275,7 +288,7 @@
     <aside class="sidebar" id="sidebar">
 
         <div class="school-name">
-            <h2>MEKI KATOLIKII</h2>
+            <h2>MEKI CATHOLIC</h2>
             <p>HIGH SCHOOL</p>
             <p>Student Portal</p>
         </div>
@@ -301,13 +314,15 @@
 
         <header class="topbar">
             <div>
-                <button class="mobile-menu" id="menuButton">☰ Menu</button>
+                <button class="mobile-menu" id="menuButton">
+                    ☰ Menu
+                </button>
                 <h2>Student Dashboard</h2>
             </div>
 
             <div class="student-info">
-                <strong>Welcome, Student</strong>
-                <p>Meki Katolikii High School</p>
+                <strong id="welcomeName">Welcome, Student</strong>
+                <p>Meki Catholic High School</p>
             </div>
         </header>
 
@@ -327,7 +342,7 @@
 
                 <div class="card">
                     <h3>My Grade</h3>
-                    <h2>--</h2>
+                    <h2 id="gradeCard">--</h2>
                 </div>
 
                 <div class="card">
@@ -351,11 +366,29 @@
             <section class="section" id="profile">
                 <h2>👤 My Profile</h2>
 
-                <p><strong>Student Name:</strong> Not connected</p>
-                <p><strong>Student ID:</strong> Not connected</p>
-                <p><strong>Grade:</strong> Not connected</p>
-                <p><strong>Section:</strong> Not connected</p>
-                <p><strong>Academic Year:</strong> Not connected</p>
+                <p><strong>Student Name:</strong>
+                    <span id="studentName">Loading...</span>
+                </p>
+
+                <p><strong>Student ID:</strong>
+                    <span id="studentId">Loading...</span>
+                </p>
+
+                <p><strong>Email:</strong>
+                    <span id="studentEmail">Loading...</span>
+                </p>
+
+                <p><strong>Grade:</strong>
+                    <span id="studentGrade">Not available</span>
+                </p>
+
+                <p><strong>Section:</strong>
+                    <span id="studentSection">Not available</span>
+                </p>
+
+                <p><strong>Academic Year:</strong>
+                    <span id="academicYear">Not available</span>
+                </p>
             </section>
 
             <!-- RESULTS -->
@@ -496,7 +529,7 @@
         <footer class="footer">
             <p>
                 © <span id="year"></span>
-                Meki Katolikii High School.
+                Meki Catholic High School.
                 All Rights Reserved.
             </p>
         </footer>
@@ -505,7 +538,23 @@
 
 </div>
 
-<script>
+<!-- FIREBASE AUTHENTICATION -->
+<script type="module">
+
+    import { auth } from "../firebase.js";
+
+    import {
+        onAuthStateChanged,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    // HTML elements
+    const logoutLink = document.getElementById("logoutLink");
+
+    // Current year
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
     // Mobile menu
     const menuButton = document.getElementById("menuButton");
     const sidebar = document.getElementById("sidebar");
@@ -523,16 +572,72 @@
         });
     });
 
-    // Current year
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
+    // Check Firebase authentication
+    onAuthStateChanged(auth, function(user) {
 
-    // Logout placeholder
-    document.getElementById("logoutLink").addEventListener("click", function(event) {
-        event.preventDefault();
-        alert("Authentication is not connected yet.");
+        // If user is not logged in, return to login page
+        if (!user) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        // Get student information from Firebase Authentication
+        const studentEmail = user.email || "";
+        const studentId = studentEmail
+            .split("@")[0]
+            .toUpperCase();
+
+        const studentName = user.displayName || "Student";
+
+        // Display student name
+        document.getElementById("welcomeName").textContent =
+            "Welcome, " + studentName;
+
+        document.getElementById("studentName").textContent =
+            studentName;
+
+        // Display student ID
+        document.getElementById("studentId").textContent =
+            studentId || "Not available";
+
+        // Display email
+        document.getElementById("studentEmail").textContent =
+            studentEmail || "Not available";
     });
+
+    // Logout
+    logoutLink.addEventListener("click", async function(event) {
+
+        event.preventDefault();
+
+        const confirmLogout = confirm(
+            "Are you sure you want to logout?"
+        );
+
+        if (!confirmLogout) {
+            return;
+        }
+
+        logoutLink.textContent = "Logging out...";
+
+        try {
+
+            await signOut(auth);
+
+            window.location.replace("login.html");
+
+        } catch (error) {
+
+            console.error("Logout error:", error);
+
+            alert("Logout failed. Please try again.");
+
+            logoutLink.textContent = "🚪 Logout";
+        }
+    });
+
 </script>
 
 </body>
 </html>
+
