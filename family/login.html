@@ -142,6 +142,11 @@
       background: #063d78;
     }
 
+    .login-btn:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
     .message {
       display: none;
       padding: 12px;
@@ -155,6 +160,12 @@
       display: block;
       background: #ffeaea;
       color: #c62828;
+    }
+
+    .message.success {
+      display: block;
+      background: #e8f5e9;
+      color: #2e7d32;
     }
 
     .footer {
@@ -196,7 +207,7 @@
       PARENT & GUARDIAN LOGIN
     </div>
 
-    <div id="message" class="message"></div>
+    <div id="message" class="message" role="alert"></div>
 
     <form id="familyLoginForm">
 
@@ -206,6 +217,7 @@
           type="email"
           id="email"
           placeholder="Enter your registered email"
+          autocomplete="username"
           required
         >
       </div>
@@ -218,6 +230,7 @@
             type="password"
             id="password"
             placeholder="Enter your password"
+            autocomplete="current-password"
             required
           >
 
@@ -255,43 +268,7 @@
 
   </div>
 
-  <script>
-    const password = document.getElementById("password");
-    const toggle = document.getElementById("togglePassword");
-
-    toggle.addEventListener("click", () => {
-      if (password.type === "password") {
-        password.type = "text";
-        toggle.textContent = "Hide";
-      } else {
-        password.type = "password";
-        toggle.textContent = "Show";
-      }
-    });
-
-    document.getElementById("familyLoginForm")
-      .addEventListener("submit", (e) => {
-        e.preventDefault();
-
-        const message = document.getElementById("message");
-
-        message.className = "message error";
-        message.textContent =
-          "Login authentication is not connected yet. Please try again after setup.";
-      });
-
-    document.getElementById("forgotPassword")
-      .addEventListener("click", (e) => {
-        e.preventDefault();
-
-        const message = document.getElementById("message");
-
-        message.className = "message error";
-        message.textContent =
-          "Please contact school administration for password recovery.";
-      });
-  </script>
+  <script type="module" src="login.js"></script>
 
 </body>
 </html>
-
