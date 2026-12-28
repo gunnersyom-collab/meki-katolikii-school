@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Fee Management | Meki Catholic High School</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      color: #172033;
+    }
+
+    header {
+      background: #123c69;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    nav {
+      background: #092c50;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 8px;
+      display: inline-block;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 15px;
+    }
+
+    .welcome, .section, .card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .card h3 {
+      color: #64748b;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .amount {
+      font-size: 25px;
+      font-weight: bold;
+      color: #123c69;
+    }
+
+    .section h2 {
+      margin-bottom: 18px;
+      color: #123c69;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+
+    button {
+      background: #123c69;
+      color: white;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #205b96;
+    }
+
+    .notice {
+      background: #eff6ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      color: #123c69;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 550px;
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: #f1f5f9;
+    }
+
+    .pending {
+      color: #d97706;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #092c50;
+      color: white;
+      text-align: center;
+      padding: 22px;
+      margin-top: 35px;
+    }
+
+    @media(max-width: 600px) {
+      .amount {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>MEKI CATHOLIC HIGH SCHOOL</h1>
+  <p>School Fee Management System</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="student-dashboard.html">Dashboard</a>
+  <a href="online-courses.html">Online Courses</a>
+  <a href="school-fees.html">School Fees</a>
+</nav>
+
+<div class="container">
+
+  <section class="welcome">
+    <h2>School Fee Overview</h2>
+    <p>Manage and monitor your school fee information.</p>
+    <p id="studentInfo">Student information will appear here.</p>
+  </section>
+
+  <div class="summary">
+
+    <div class="card">
+      <h3>Total School Fee</h3>
+      <div class="amount" id="totalFee">ETB 0.00</div>
+    </div>
+
+    <div class="card">
+      <h3>Paid Amount</h3>
+      <div class="amount" id="paidAmount">ETB 0.00</div>
+    </div>
+
+    <div class="card">
+      <h3>Remaining Balance</h3>
+      <div class="amount" id="balance">ETB 0.00</div>
+    </div>
+
+  </div>
+
+  <section class="section">
+    <h2>Online Payment Methods</h2>
+
+    <form id="paymentForm">
+
+      <div class="form-group">
+        <label for="studentId">Student ID</label>
+        <input
+          type="text"
+          id="studentId"
+          placeholder="Enter Student ID"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Payment Amount (ETB)</label>
+        <input
+          type="number"
+          id="amount"
+          min="1"
+          step="0.01"
+          placeholder="Enter payment amount"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label for="method">Select Payment Method</label>
+
+        <select id="method" required>
+          <option value="">Choose Payment Method</option>
+          <option value="CBE Bank">CBE Bank</option>
+          <option value="CBE Birr">CBE Birr</option>
+          <option value="Telebirr">Telebirr</option>
+          <option value="Bank Transfer">Other Bank Transfer</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="reference">Transaction Reference</label>
+        <input
+          type="text"
+          id="reference"
+          placeholder="Enter transaction reference"
+          required>
+      </div>
+
+      <button type="submit">Submit Payment for Verification</button>
+
+      <div class="notice">
+        Payments submitted here are demo requests only.
+        Actual payment processing and verification require
+        an authorized payment provider and secure backend.
+      </div>
+
+    </form>
+  </section>
+
+  <section class="section">
+    <h2>Payment History</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Reference</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="paymentHistory">
+          <tr>
+            <td colspan="5">No payment records available.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2026 Meki Catholic High School</p>
+  <p>Digital School Management System</p>
+</footer>
+
+<script>
+  // DEMO ONLY - NOT CONNECTED TO REAL PAYMENTS
+
+  const demoData = {
+    studentId: "DEMO-001",
+    totalFee: 5000,
+    paidAmount: 2000
+  };
+
+  const payments = [];
+
+  function updateDashboard() {
+    const balance =
+      demoData.totalFee - demoData.paidAmount;
+
+    document.getElementById("studentInfo").textContent =
+      "Demo Student ID: " + demoData.studentId;
+
+    document.getElementById("totalFee").textContent =
+      "ETB " + demoData.totalFee.toFixed(2);
+
+    document.getElementById("paidAmount").textContent =
+      "ETB " + demoData.paidAmount.toFixed(2);
+
+    document.getElementById("balance").textContent =
+      "ETB " + balance.toFixed(2);
+  }
+
+  function renderPayments() {
+    const history =
+      document.getElementById("paymentHistory");
+
+    history.innerHTML = "";
+
+    if (payments.length === 0) {
+      history.innerHTML =
+        '<tr><td colspan="5">No payment records available.</td></tr>';
+      return;
+    }
+
+    payments.forEach(payment => {
+      const row = document.createElement("tr");
+
+      [
+        payment.date,
+        "ETB " + payment.amount.toFixed(2),
+        payment.method,
+        payment.reference,
+        "Pending Verification"
+      ].forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+
+      history.appendChild(row);
+    });
+  }
+
+  document.getElementById("paymentForm")
+    .addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const studentId =
+        document.getElementById("studentId").value.trim();
+
+      const amount =
+        Number(document.getElementById("amount").value);
+
+      const method =
+        document.getElementById("method").value;
+
+      const reference =
+        document.getElementById("reference").value.trim();
+
+      if (studentId !== demoData.studentId) {
+        alert("This demo supports DEMO-001 only.");
+        return;
+      }
+
+      if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Enter a valid payment amount.");
+        return;
+      }
+
+      if (amount > demoData.totalFee - demoData.paidAmount) {
+        alert("Payment exceeds the remaining balance.");
+        return;
+      }
+
+      if (!method || !reference) {
+        alert("Complete all payment information.");
+        return;
+      }
+
+      payments.push({
+        date: new Date().toLocaleDateString(),
+        amount: amount,
+        method: method,
+        reference: reference
+      });
+
+      renderPayments();
+
+      alert(
+        "Demo payment request submitted. " +
+        "It is awaiting verification."
+      );
+
+      this.reset();
+    });
+
+  updateDashboard();
+  renderPayments();
+</script>
+
+</body>
+</html>
