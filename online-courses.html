@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Courses | Meki Catholic High School</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #172033;
+    }
+
+    header {
+      background: #123c69;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    nav {
+      background: #092c50;
+      padding: 14px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 15px;
+    }
+
+    .welcome {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .course {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    .course h3 { color: #123c69; }
+
+    .course button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 7px;
+      background: #123c69;
+      color: white;
+      cursor: pointer;
+    }
+
+    .course button:hover { background: #205b96; }
+
+    .progress {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: #16a34a;
+      border-radius: 10px;
+    }
+
+    footer {
+      background: #092c50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>MEKI CATHOLIC HIGH SCHOOL</h1>
+  <p>Online Learning Management System</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="student-dashboard.html">Dashboard</a>
+  <a href="online-courses.html">Courses</a>
+  <a href="school-fees.html">School Fees</a>
+</nav>
+
+<div class="container">
+
+  <section class="welcome">
+    <h2>Welcome to Online Courses</h2>
+    <p>Learn anywhere, anytime. Improve your knowledge and skills.</p>
+    <h3>Available Courses</h3>
+  </section>
+
+  <div class="course-grid">
+
+    <div class="course">
+      <h3>English Language</h3>
+      <p>Improve grammar, reading and writing skills.</p>
+      <div class="progress"><span style="width:30%"></span></div>
+      <p>Progress: 30%</p>
+      <button onclick="openCourse('english')">Open Course</button>
+    </div>
+
+    <div class="course">
+      <h3>Mathematics</h3>
+      <p>Learn mathematics and solve problems.</p>
+      <div class="progress"><span style="width:50%"></span></div>
+      <p>Progress: 50%</p>
+      <button onclick="openCourse('mathematics')">Open Course</button>
+    </div>
+
+    <div class="course">
+      <h3>Biology</h3>
+      <p>Explore living organisms and life sciences.</p>
+      <div class="progress"><span style="width:20%"></span></div>
+      <p>Progress: 20%</p>
+      <button onclick="openCourse('biology')">Open Course</button>
+    </div>
+
+    <div class="course">
+      <h3>Physics</h3>
+      <p>Understand energy, motion and matter.</p>
+      <div class="progress"><span style="width:10%"></span></div>
+      <p>Progress: 10%</p>
+      <button onclick="openCourse('physics')">Open Course</button>
+    </div>
+
+  </div>
+
+  <section class="welcome" style="margin-top:25px">
+    <h2>My Learning</h2>
+    <p id="courseMessage">Select a course to start learning.</p>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2026 Meki Catholic High School</p>
+  <p>Digital Education Platform</p>
+</footer>
+
+<script>
+  function openCourse(course) {
+    const message = document.getElementById("courseMessage");
+
+    message.textContent =
+      "You selected " + course +
+      ". Course lessons will be available here.";
+
+    localStorage.setItem("selectedCourse", course);
+  }
+</script>
+
+</body>
+</html>
